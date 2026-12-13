@@ -39,7 +39,7 @@
     "node": ">=22"
   },
   "dependencies": {
-    "@fastify/static": "^10.1.2",
+    "@fastify/static": "^11.0.0",
     "better-sqlite3": "^12.11.1",
     "fastify": "^5.12.5",
     "ws": "^8.21.0"
