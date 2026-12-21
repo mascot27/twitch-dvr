@@ -6,7 +6,7 @@
 
 A small self-hosted dashboard for your Mac that watches a list of Twitch
 streamers, tells you when they go live, and **automatically records their
-streams — video *and* chat** — so you can browse and watch them later with the
+streams — video _and_ chat** — so you can browse and watch them later with the
 chat replayed in sync.
 
 No Twitch account, API keys, or credentials required.
@@ -41,7 +41,7 @@ No Twitch account, API keys, or credentials required.
 - **Self-managing disk** — set a size cap and the oldest unwatched recordings are pruned automatically. Pin the ones you want to keep forever.
 - **Survives crashes & reboots** — a recording interrupted by a crash is salvaged into a playable file on the next start.
 
-Watching the *live* stream happens on Twitch itself — each live card links straight to `twitch.tv`. Twitch DVR is about catching and re-watching streams, not replacing the live player.
+Watching the _live_ stream happens on Twitch itself — each live card links straight to `twitch.tv`. Twitch DVR is about catching and re-watching streams, not replacing the live player.
 
 ---
 
@@ -76,6 +76,7 @@ live. (For an always-on setup that starts automatically, see
 ## Using it
 
 **Dashboard** (`/`) — your streamers as cards.
+
 - Add a channel with the box at the top (name or full URL).
 - Live cards show the title, game, uptime and viewer count, a link to watch on Twitch, and a red **REC** dot while recording.
 - Toggle **auto-record** per streamer, or hit **Record now** / **Stop recording** manually.
@@ -83,11 +84,13 @@ live. (For an always-on setup that starts automatically, see
 - **Remove** a streamer at any time — your recordings of them are kept.
 
 **Library** (`/library`) — every recording as a thumbnail tile.
+
 - Filter by streamer; see date, duration and size.
 - A bar shows disk usage against your cap.
 - ★ **pin** a recording so auto-cleanup never deletes it; an unwatched dot marks ones you haven't opened.
 
 **Player** (`/watch/:id`) — video with synced chat replay.
+
 - Native video controls with seeking; playback position is remembered so you can resume later.
 - The chat panel replays messages in time with the video, rendering Twitch emotes and badges.
 - Messages a moderator deleted — single deletes, and messages cleared by a timeout or ban — stay visible but are highlighted in red with a strikethrough and a "deleted" tag, so you can see what was removed. (Applies to recordings made after this feature shipped.)
@@ -112,7 +115,7 @@ whenever you want the dashboard. Logs are written to `~/TwitchDVR/logs/`.
 
 > **Keep your Mac awake.** While a recording is in progress the app holds a
 > `caffeinate` assertion so the machine won't sleep mid-stream. But a Mac that's
-> already asleep can't notice a stream *starting* — so for full coverage, set
+> already asleep can't notice a stream _starting_ — so for full coverage, set
 > your Mac to not sleep (System Settings → Battery/Lock Screen), or keep it on
 > while you expect streams.
 
@@ -156,10 +159,10 @@ run). Changing them requires a restart:
 Everything else is live-editable in the **Settings** page and stored in the
 database:
 
-| Setting | Default | Notes |
-|---|---|---|
-| Disk cap | 100 GB | Oldest unpinned recordings are deleted once usage exceeds this. |
-| Poll interval | 60 s | How often live status is checked (minimum 30 s). |
+| Setting       | Default | Notes                                                           |
+| ------------- | ------- | --------------------------------------------------------------- |
+| Disk cap      | 100 GB  | Oldest unpinned recordings are deleted once usage exceeds this. |
+| Poll interval | 60 s    | How often live status is checked (minimum 30 s).                |
 
 Recordings stop automatically if free disk space drops below 10 GB, and you'll
 get a notification.
@@ -212,12 +215,12 @@ release and previews the next version and changelog. Merging that PR is what cut
 
 The commit prefix decides the version bump:
 
-| Commit message | Example | Result |
-|---|---|---|
-| `fix: …` | `fix: guard against empty chat window` | patch — `1.1.0 → 1.1.1` |
-| `feat: …` | `feat: export recordings as MP4` | minor — `1.1.0 → 1.2.0` |
-| `feat!: …` or a `BREAKING CHANGE:` footer | `feat!: drop Node 20 support` | major — `1.1.0 → 2.0.0` |
-| `docs:`, `chore:`, `ci:`, `refactor:`, `test:` | `chore: tidy imports` | no release (still recorded in the changelog) |
+| Commit message                                 | Example                                | Result                                       |
+| ---------------------------------------------- | -------------------------------------- | -------------------------------------------- |
+| `fix: …`                                       | `fix: guard against empty chat window` | patch — `1.1.0 → 1.1.1`                      |
+| `feat: …`                                      | `feat: export recordings as MP4`       | minor — `1.1.0 → 1.2.0`                      |
+| `feat!: …` or a `BREAKING CHANGE:` footer      | `feat!: drop Node 20 support`          | major — `1.1.0 → 2.0.0`                      |
+| `docs:`, `chore:`, `ci:`, `refactor:`, `test:` | `chore: tidy imports`                  | no release (still recorded in the changelog) |
 
 **To cut a new release:**
 
@@ -247,7 +250,7 @@ A single Node process ties together a handful of focused pieces:
 ## Troubleshooting
 
 **Status stops updating / "showing last known state" banner.**
-Twitch DVR uses Twitch's *unofficial* web endpoints (the same ones the website
+Twitch DVR uses Twitch's _unofficial_ web endpoints (the same ones the website
 uses) so it needs no credentials — but that means Twitch can change them. If
 status checks start failing, it's usually that; the fix is isolated to
 [`server/twitchGql.ts`](server/twitchGql.ts).
